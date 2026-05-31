@@ -1,0 +1,20 @@
+name: Submit B12 Application
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run submission script
+        env:
+          APPLICANT_NAME: "Vaishnavi Rai"
+          APPLICANT_EMAIL: "vaishnavi29rai@gmail.com"
+          RESUME_LINK: "https://www.linkedin.com/in/vaishnavi-rai-a074ba194/"
+          B12_SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
+        run: python submit_b12.py
